@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#183f36"><meta name="description" content="Explore Queensland property boundaries and Brisbane planning and environmental overlays using government open data.">
+  <title>PropertyIQ — Know before you buy</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIINfQ3ynpXdqZdOSq74jAq4ueV6pQ4m6zU=" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="nav-inner"><a class="brand" href="./" aria-label="PropertyIQ home"><span class="logo" aria-hidden="true">P<span>⌟</span></span>Property<span class="iq">IQ</span></a><nav aria-label="Main navigation"><a href="#search">Property search</a><a href="#sources">Data sources</a></nav><span class="coverage"><span></span> Queensland · Brisbane overlays</span></div></header>
+  <main class="wrap">
+    <section class="hero" id="search"><div class="hero-copy"><p class="eyebrow">PROPERTY INTELLIGENCE</p><h1>Know before<br class="desktop-break"> you <em>buy.</em></h1><p class="intro">Look beyond the listing. Explore land boundaries, planning zones and mapped hazards using real Queensland government data.</p></div><div class="search-panel"><label for="address">Find a Queensland property</label><form id="search-form" role="search"><div class="searchbox"><span aria-hidden="true" class="magnifier"></span><input id="address" name="address" type="search" placeholder="e.g. 64 Adelaide Street, Brisbane City" autocomplete="off" required minlength="5" maxlength="155"><button type="submit" id="search-button">Search <span aria-hidden="true">→</span></button></div></form><p class="privacy">Your search is sent directly to the Queensland government's public address service.</p><div id="search-status" class="search-status" role="status" aria-live="polite"></div><div id="results" class="results" hidden></div><button class="text-button" id="example-button" type="button">View verified public example <span aria-hidden="true">↗</span></button></div></section>
+    <section id="report" class="report" aria-labelledby="report-address" hidden>
+      <div class="report-heading"><div><div class="small-label">PROPERTY REPORT <span id="data-mode" class="chip">Recorded example</span></div><h2 id="report-address"></h2><p id="report-subtitle" class="muted"></p></div><div class="report-actions"><button id="refresh" class="outline" type="button">↻ Refresh live</button><button id="print" class="primary" type="button">Print report</button></div></div>
+      <div class="report-layout"><div class="map-card panel"><div class="panel-head"><div><h3>Property map</h3><p>Recorded cadastral boundary</p></div><button id="fit" class="outline small" type="button">Fit parcel</button></div><div id="map" class="map" aria-label="Interactive property location map"></div><canvas id="map-fallback" class="map" width="700" height="400" hidden aria-label="Illustration of actual returned parcel coordinates"></canvas><div class="map-footer"><span class="map-key"><i></i> Land parcel</span><span class="map-key"><i class="point"></i> Address point</span><span id="map-caption">Boundary is indicative, not a survey.</span></div></div>
+        <aside class="facts panel"><div class="panel-head"><div><h3>Property details</h3><p>Queensland Spatial Cadastral Fabric</p></div></div><div id="facts-content" class="facts-content"></div><a class="source-link" href="https://www.data.qld.gov.au/dataset/cadastral-data-queensland-series" target="_blank" rel="noopener">View cadastral data source ↗</a></aside></div>
+      <div class="section-heading"><div><p class="eyebrow">LOCATION INTELLIGENCE</p><h2>What the maps reveal</h2></div><span id="coverage-note" class="quiet"></span></div>
+      <div id="checks" class="check-grid"></div>
+      <div class="next panel"><div><p class="eyebrow">YOUR NEXT STEPS</p><h3>Questions worth investigating</h3><p class="muted">Use these official sources to continue your research. Map results are for preliminary awareness only.</p></div><ul id="next-steps"></ul></div>
+      <div class="disclaimer"><strong>Important:</strong> PropertyIQ is a prototype, not a valuation, survey, planning certificate, insurance assessment or conveyancing report. Intersections may include boundary touches. No mapped intersection does not mean no risk. The flood layer covers creek, river and storm tide only; overland flow and other hazards require separate checks. Always verify against official current information.</div>
+    </section>
+    <section class="sources" id="sources"><div><p class="eyebrow">OPEN DATA</p><h2>Evidence, not estimates.</h2><p class="muted">The prototype queries official public services. Each result retains its source, coverage and query status.</p></div><div id="source-list" class="source-list"></div></section>
+  </main><footer><div class="wrap footer-content"><span class="brand foot-brand">Property<span class="iq">IQ</span></span><span>Prototype · Queensland open data · © State of Queensland and Brisbane City Council (CC BY 4.0)</span></div></footer>
+</body></html>
